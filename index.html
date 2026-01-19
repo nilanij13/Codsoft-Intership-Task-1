@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobBoard - Find Your Dream Job</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #2d3748;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #667eea;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a, .nav-links button {
+      text-decoration: none;
+      color: #4a5568;
+      font-weight: 500;
+      transition: color 0.3s;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover, .nav-links button:hover {
+      color: #667eea;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white !important;
+      padding: 0.6rem 1.5rem;
+      border-radius: 25px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 5rem 0;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-white {
+      background: white;
+      color: #667eea;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255,255,255,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: #667eea;
+    }
+
+    /* Main Content */
+    .main-content {
+      background: white;
+      border-radius: 30px 30px 0 0;
+      margin-top: 3rem;
+      padding: 3rem 0;
+      min-height: 100vh;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: #2d3748;
+    }
+
+    /* Search & Filters */
+    .search-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 2rem;
+      border-radius: 20px;
+      margin-bottom: 3rem;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .search-input, .search-select {
+      padding: 1rem;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .search-input:focus, .search-select:focus {
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+    }
+
+    /* Job Cards */
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .job-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .job-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+      border-color: #667eea;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+
+    .job-title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #2d3748;
+      margin-bottom: 0.5rem;
+    }
+
+    .job-company {
+      color: #718096;
+      font-weight: 500;
+    }
+
+    .job-type {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .job-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin: 1.5rem 0;
+      color: #4a5568;
+    }
+
+    .job-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .job-description {
+      color: #718096;
+      margin-bottom: 1.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btn-apply {
+      width: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-apply:hover {
+      transform: scale(1.02);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: #f7fafc;
+      border: none;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.3rem;
+      color: #4a5568;
+      transition: all 0.3s;
+    }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+      transform: rotate(90deg);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #2d3748;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .user-type-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .user-type-btn {
+      padding: 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+
+    .user-type-btn:hover {
+      border-color: #667eea;
+    }
+
+    .user-type-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-color: transparent;
+    }
+
+    /* Dashboard */
+    .dashboard {
+      display: none;
+    }
+
+    .dashboard.active {
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .application-card {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s;
+    }
+
+    .application-card:hover {
+      border-color: #667eea;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-accepted {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-rejected {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Footer */
+    footer {
+      background: #2d3748;
+      color: white;
+      padding: 3rem 0 1rem;
+      margin-top: 5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 1rem;
+      color: #667eea;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-section a {
+      color: #cbd5e0;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid #4a5568;
+      color: #cbd5e0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .jobs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #718096;
+    }
+
+    .empty-state svg {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 1rem;
+      opacity: 0.3;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Navigation -->
+  <nav>
+   <div class="container">
+    <div class="nav-content">
+     <div class="logo">
+      💼 JobBoard
+     </div>
+     <div class="nav-links" id="navLinks"><a href="#" onclick="showHome()">Home</a> <a href="#" onclick="showJobs()">Browse Jobs</a> <button id="authBtn" class="btn-primary" onclick="showLogin()">Login</button>
+     </div>
+    </div>
+   </div>
+  </nav><!-- Hero Section -->
+  <div id="heroSection" class="hero">
+   <div class="container">
+    <h1>Find Your Dream Job Today</h1>
+    <p>Connect with top employers and discover opportunities that match your skills</p>
+    <div class="hero-buttons"><button class="btn btn-white" onclick="showJobs()">Browse Jobs</button> <button class="btn btn-outline" onclick="showRegister()">Sign Up Free</button>
+    </div>
+   </div>
+  </div><!-- Main Content -->
+  <div class="main-content">
+   <div class="container"><!-- Home Section -->
+    <div id="homeSection">
+     <h2 class="section-title">Why Choose JobBoard?</h2>
+     <div class="stats-grid">
+      <div class="stat-card">
+       <div class="stat-number">
+        500+
+       </div>
+       <div class="stat-label">
+        Active Jobs
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-number">
+        200+
+       </div>
+       <div class="stat-label">
+        Top Companies
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-number">
+        10K+
+       </div>
+       <div class="stat-label">
+        Job Seekers
+       </div>
+      </div>
+     </div>
+    </div><!-- Jobs Section -->
+    <div id="jobsSection" class="hidden">
+     <h2 class="section-title">Browse Jobs</h2>
+     <div class="search-section">
+      <div class="search-grid"><input type="text" id="searchInput" class="search-input" placeholder="🔍 Search jobs or companies..." oninput="filterJobs()"> <input type="text" id="locationInput" class="search-input" placeholder="📍 Location" oninput="filterJobs()"> <select id="roleSelect" class="search-select" onchange="filterJobs()"> <option value="">All Roles</option> <option value="frontend">Frontend Developer</option> <option value="backend">Backend Developer</option> <option value="fullstack">Full Stack Developer</option> <option value="designer">UI/UX Designer</option> <option value="product">Product Manager</option> </select>
+      </div>
+     </div>
+     <div id="jobsGrid" class="jobs-grid"></div>
+    </div><!-- Dashboard Section -->
+    <div id="dashboardSection" class="dashboard">
+     <h2 class="section-title" id="dashboardTitle">My Dashboard</h2>
+     <div id="dashboardContent"></div>
+    </div>
+   </div>
+  </div><!-- Footer -->
+  <footer>
+   <div class="container">
+    <div class="footer-grid">
+     <div class="footer-section">
+      <h3>💼 JobBoard</h3>
+      <p>Connect talented professionals with amazing opportunities.</p>
+     </div>
+     <div class="footer-section">
+      <h3>For Candidates</h3>
+      <ul>
+       <li><a href="#" onclick="showJobs()">Browse Jobs</a></li>
+       <li><a href="#" onclick="showRegister()">Create Account</a></li>
+      </ul>
+     </div>
+     <div class="footer-section">
+      <h3>For Employers</h3>
+      <ul>
+       <li><a href="#" onclick="showRegister()">Post a Job</a></li>
+       <li><a href="#" onclick="showRegister()">Employer Signup</a></li>
+      </ul>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>© 2024 JobBoard. All rights reserved.</p>
+    </div>
+   </div>
+  </footer><!-- Login Modal -->
+  <div id="loginModal" class="modal">
+   <div class="modal-content"><button class="modal-close" onclick="closeModal('loginModal')">×</button>
+    <h2 class="section-title">Login</h2>
+    <div style="background: #ebf4ff; border: 2px solid #667eea; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; font-size: 0.9rem;"><strong>Demo Accounts:</strong><br>
+      Candidate: candidate@test.com / password123<br>
+      Employer: employer@test.com / password123
+    </div>
+    <form onsubmit="handleLogin(event)">
+     <div class="form-group"><label>Email</label> <input type="email" id="loginEmail" required>
+     </div>
+     <div class="form-group"><label>Password</label> <input type="password" id="loginPassword" required>
+     </div><button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Login</button>
+    </form>
+    <p style="text-align: center; margin-top: 1rem; color: #718096;">Don't have an account? <a href="#" onclick="closeModal('loginModal'); showRegister()" style="color: #667eea; font-weight: 600;">Sign up</a></p>
+   </div>
+  </div><!-- Register Modal -->
+  <div id="registerModal" class="modal">
+   <div class="modal-content"><button class="modal-close" onclick="closeModal('registerModal')">×</button>
+    <h2 class="section-title">Create Account</h2>
+    <form onsubmit="handleRegister(event)">
+     <div class="form-group"><label>I am a</label>
+      <div class="user-type-selector"><button type="button" class="user-type-btn active" onclick="selectUserType('candidate', this)">Candidate</button> <button type="button" class="user-type-btn" onclick="selectUserType('employer', this)">Employer</button>
+      </div>
+     </div><input type="hidden" id="userType" value="candidate">
+     <div class="form-group"><label>Full Name</label> <input type="text" id="regName" required>
+     </div>
+     <div class="form-group" id="companyGroup" style="display: none;"><label>Company Name</label> <input type="text" id="regCompany">
+     </div>
+     <div class="form-group"><label>Email</label> <input type="email" id="regEmail" required>
+     </div>
+     <div class="form-group"><label>Password</label> <input type="password" id="regPassword" required minlength="6">
+     </div>
+     <div class="form-group"><label>Confirm Password</label> <input type="password" id="regConfirmPassword" required>
+     </div><button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Create Account</button>
+    </form>
+    <p style="text-align: center; margin-top: 1rem; color: #718096;">Already have an account? <a href="#" onclick="closeModal('registerModal'); showLogin()" style="color: #667eea; font-weight: 600;">Login</a></p>
+   </div>
+  </div><!-- Job Details Modal -->
+  <div id="jobDetailsModal" class="modal">
+   <div class="modal-content" id="jobDetailsContent">
+   </div>
+  </div><!-- Application Modal -->
+  <div id="applicationModal" class="modal">
+   <div class="modal-content"><button class="modal-close" onclick="closeModal('applicationModal')">×</button>
+    <h2 class="section-title">Apply for Position</h2>
+    <form onsubmit="handleApplication(event)"><input type="hidden" id="applyJobId">
+     <div class="form-group"><label>Cover Letter *</label> <textarea id="coverLetter" rows="6" required placeholder="Tell us why you're a great fit for this role..."></textarea>
+     </div><button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Submit Application</button>
+    </form>
+   </div>
+  </div>
+  <script>
+    // Data
+    const jobsData = [
+      {
+        id: 1,
+        title: "Senior Frontend Developer",
+        company: "TechCorp Inc",
+        location: "San Francisco, CA",
+        type: "Full-time",
+        salary: "$120k - $160k",
+        role: "frontend",
+        description: "We're looking for an experienced Frontend Developer to join our team and build amazing user experiences.",
+        requirements: [
+          "5+ years of experience with React",
+          "Strong knowledge of JavaScript/TypeScript",
+          "Experience with state management (Redux/Zustand)",
+          "Excellent problem-solving skills"
+        ],
+        postedDate: "2024-01-15"
+      },
+      {
+        id: 2,
+        title: "Backend Engineer",
+        company: "DataFlow Systems",
+        location: "New York, NY",
+        type: "Full-time",
+        salary: "$130k - $170k",
+        role: "backend",
+        description: "Join our backend team to build scalable APIs and microservices that power our platform.",
+        requirements: [
+          "4+ years with Node.js or Python",
+          "Experience with databases (PostgreSQL, MongoDB)",
+          "Knowledge of cloud platforms (AWS/GCP)",
+          "Strong understanding of API design"
+        ],
+        postedDate: "2024-01-14"
+      },
+      {
+        id: 3,
+        title: "Full Stack Developer",
+        company: "StartupXYZ",
+        location: "Austin, TX",
+        type: "Full-time",
+        salary: "$100k - $140k",
+        role: "fullstack",
+        description: "Be part of our growing startup and work on both frontend and backend technologies.",
+        requirements: [
+          "3+ years full stack development",
+          "React and Node.js experience",
+          "Database design skills",
+          "Startup experience preferred"
+        ],
+        postedDate: "2024-01-13"
+      },
+      {
+        id: 4,
+        title: "UI/UX Designer",
+        company: "DesignHub",
+        location: "Remote",
+        type: "Contract",
+        salary: "$80k - $110k",
+        role: "designer",
+        description: "Create beautiful and intuitive user interfaces for our web and mobile applications.",
+        requirements: [
+          "3+ years UI/UX design experience",
+          "Proficiency in Figma/Sketch",
+          "Strong portfolio required",
+          "Understanding of design systems"
+        ],
+        postedDate: "2024-01-12"
+      },
+      {
+        id: 5,
+        title: "Product Manager",
+        company: "InnovateCo",
+        location: "Seattle, WA",
+        type: "Full-time",
+        salary: "$140k - $180k",
+        role: "product",
+        description: "Lead product strategy and work with cross-functional teams to deliver exceptional products.",
+        requirements: [
+          "5+ years product management",
+          "Technical background preferred",
+          "Excellent communication skills",
+          "Data-driven decision making"
+        ],
+        postedDate: "2024-01-11"
+      },
+      {
+        id: 6,
+        title: "DevOps Engineer",
+        company: "CloudSystems",
+        location: "Boston, MA",
+        type: "Full-time",
+        salary: "$125k - $165k",
+        role: "backend",
+        description: "Manage our infrastructure and implement CI/CD pipelines for seamless deployments.",
+        requirements: [
+          "4+ years DevOps experience",
+          "Kubernetes and Docker expertise",
+          "AWS/Azure/GCP knowledge",
+          "Scripting skills (Python/Bash)"
+        ],
+        postedDate: "2024-01-10"
+      }
+    ];
+
+    let usersData = [
+      {
+        id: "user1",
+        email: "candidate@test.com",
+        password: "password123",
+        type: "candidate",
+        name: "John Doe"
+      },
+      {
+        id: "user2",
+        email: "employer@test.com",
+        password: "password123",
+        type: "employer",
+        name: "Jane Smith",
+        company: "TechCorp Inc"
+      }
+    ];
+
+    let applicationsData = [];
+    let currentUser = null;
+
+    // Navigation Functions
+    function showHome() {
+      document.getElementById('heroSection').style.display = 'block';
+      document.getElementById('homeSection').classList.remove('hidden');
+      document.getElementById('jobsSection').classList.add('hidden');
+      document.getElementById('dashboardSection').classList.remove('active');
+    }
+
+    function showJobs() {
+      document.getElementById('heroSection').style.display = 'none';
+      document.getElementById('homeSection').classList.add('hidden');
+      document.getElementById('jobsSection').classList.remove('hidden');
+      document.getElementById('dashboardSection').classList.remove('active');
+      renderJobs(jobsData);
+    }
+
+    function showLogin() {
+      document.getElementById('loginModal').classList.add('active');
+    }
+
+    function showRegister() {
+      document.getElementById('registerModal').classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    function selectUserType(type, btn) {
+      document.getElementById('userType').value = type;
+      document.querySelectorAll('.user-type-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      if (type === 'employer') {
+        document.getElementById('companyGroup').style.display = 'block';
+        document.getElementById('regCompany').required = true;
+      } else {
+        document.getElementById('companyGroup').style.display = 'none';
+        document.getElementById('regCompany').required = false;
+      }
+    }
+
+    // Authentication
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      const user = usersData.find(u => u.email === email && u.password === password);
+
+      if (user) {
+        currentUser = user;
+        updateNavigation();
+        closeModal('loginModal');
+        showDashboard();
+        alert('Login successful!');
+      } else {
+        alert('Invalid email or password');
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      const confirmPassword = document.getElementById('regConfirmPassword').value;
+      const type = document.getElementById('userType').value;
+      const company = document.getElementById('regCompany').value;
+
+      if (password !== confirmPassword) {
+        alert('Passwords do not match');
+        return;
+      }
+
+      if (password.length < 6) {
+        alert('Password must be at least 6 characters');
+        return;
+      }
+
+      if (usersData.find(u => u.email === email)) {
+        alert('Email already registered');
+        return;
+      }
+
+      const newUser = {
+        id: 'user' + (usersData.length + 1),
+        email,
+        password,
+        type,
+        name,
+        ...(type === 'employer' && { company })
+      };
+
+      usersData.push(newUser);
+      currentUser = newUser;
+      updateNavigation();
+      closeModal('registerModal');
+      showDashboard();
+      alert('Account created successfully!');
+    }
+
+    function logout() {
+      currentUser = null;
+      updateNavigation();
+      showHome();
+    }
+
+    function updateNavigation() {
+      const navLinks = document.getElementById('navLinks');
+      const authBtn = document.getElementById('authBtn');
+
+      if (currentUser) {
+        authBtn.textContent = 'Dashboard';
+        authBtn.onclick = showDashboard;
+        
+        if (!document.getElementById('logoutBtn')) {
+          const logoutBtn = document.createElement('button');
+          logoutBtn.id = 'logoutBtn';
+          logoutBtn.textContent = 'Logout';
+          logoutBtn.style.cssText = 'background: none; border: none; cursor: pointer; font-size: 1rem; color: #4a5568; font-weight: 500;';
+          logoutBtn.onclick = logout;
+          navLinks.appendChild(logoutBtn);
+        }
+      } else {
+        authBtn.textContent = 'Login';
+        authBtn.onclick = showLogin;
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) logoutBtn.remove();
+      }
+    }
+
+    // Jobs Functions
+    function renderJobs(jobs) {
+      const grid = document.getElementById('jobsGrid');
+      
+      if (jobs.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><h3>No jobs found</h3><p>Try adjusting your search criteria</p></div>';
+        return;
+      }
+
+      grid.innerHTML = jobs.map(job => `
+        <div class="job-card">
+          <div class="job-header">
+            <div>
+              <div class="job-title">${job.title}</div>
+              <div class="job-company">${job.company}</div>
+            </div>
+            <span class="job-type">${job.type}</span>
+          </div>
+          <div class="job-details">
+            <div class="job-detail-item">📍 ${job.location}</div>
+            <div class="job-detail-item">💰 ${job.salary}</div>
+            <div class="job-detail-item">💼 ${job.role}</div>
+          </div>
+          <div class="job-description">${job.description}</div>
+          <button class="btn-apply" onclick="showJobDetails(${job.id})">View Details</button>
+        </div>
+      `).join('');
+    }
+
+    function filterJobs() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const location = document.getElementById('locationInput').value.toLowerCase();
+      const role = document.getElementById('roleSelect').value;
+
+      const filtered = jobsData.filter(job => {
+        const matchesSearch = job.title.toLowerCase().includes(searchTerm) || 
+                            job.company.toLowerCase().includes(searchTerm);
+        const matchesLocation = job.location.toLowerCase().includes(location);
+        const matchesRole = !role || job.role === role;
+
+        return matchesSearch && matchesLocation && matchesRole;
+      });
+
+      renderJobs(filtered);
+    }
+
+    function showJobDetails(jobId) {
+      const job = jobsData.find(j => j.id === jobId);
+      if (!job) return;
+
+      const modal = document.getElementById('jobDetailsModal');
+      const content = document.getElementById('jobDetailsContent');
+
+      content.innerHTML = `
+        <button class="modal-close" onclick="closeModal('jobDetailsModal')">&times;</button>
+        <div style="max-height: 80vh; overflow-y: auto;">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+            <div>
+              <h2 style="font-size: 2rem; font-weight: bold; color: #2d3748; margin-bottom: 0.5rem;">${job.title}</h2>
+              <p style="font-size: 1.2rem; color: #718096;">${job.company}</p>
+            </div>
+            <span class="job-type">${job.type}</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 2px solid #e2e8f0;">
+            <div><strong>📍 Location:</strong><br>${job.location}</div>
+            <div><strong>💰 Salary:</strong><br>${job.salary}</div>
+            <div><strong>💼 Role:</strong><br>${job.role}</div>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">Job Description</h3>
+            <p style="color: #4a5568; line-height: 1.8;">${job.description}</p>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">Requirements</h3>
+            <ul style="list-style: none; padding: 0;">
+              ${job.requirements.map(req => `
+                <li style="margin-bottom: 0.7rem; color: #4a5568;">
+                  <span style="color: #667eea; margin-right: 0.5rem;">✓</span> ${req}
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <button class="btn-apply" onclick="applyForJob(${job.id})">
+            ${currentUser && currentUser.type === 'candidate' ? 'Apply Now' : 'Login to Apply'}
+          </button>
+        </div>
+      `;
+
+      modal.classList.add('active');
+    }
+
+    function applyForJob(jobId) {
+      if (!currentUser || currentUser.type !== 'candidate') {
+        closeModal('jobDetailsModal');
+        showLogin();
+        return;
+      }
+
+      // Check if already applied
+      if (applicationsData.find(app => app.jobId === jobId && app.candidateId === currentUser.id)) {
+        alert('You have already applied for this job');
+        return;
+      }
+
+      document.getElementById('applyJobId').value = jobId;
+      closeModal('jobDetailsModal');
+      document.getElementById('applicationModal').classList.add('active');
+    }
+
+    function handleApplication(e) {
+      e.preventDefault();
+      
+      const jobId = parseInt(document.getElementById('applyJobId').value);
+      const coverLetter = document.getElementById('coverLetter').value;
+
+      const newApplication = {
+        id: 'app' + (applicationsData.length + 1),
+        jobId,
+        candidateId: currentUser.id,
+        candidateName: currentUser.name,
+        candidateEmail: currentUser.email,
+        coverLetter,
+        status: 'pending',
+        appliedDate: new Date().toISOString().split('T')[0]
+      };
+
+      applicationsData.push(newApplication);
+      closeModal('applicationModal');
+      document.getElementById('coverLetter').value = '';
+      
+      alert('Application submitted successfully!');
+      showDashboard();
+    }
+
+    // Dashboard
+    function showDashboard() {
+      if (!currentUser) {
+        showLogin();
+        return;
+      }
+
+      document.getElementById('heroSection').style.display = 'none';
+      document.getElementById('homeSection').classList.add('hidden');
+      document.getElementById('jobsSection').classList.add('hidden');
+      document.getElementById('dashboardSection').classList.add('active');
+
+      if (currentUser.type === 'candidate') {
+        renderCandidateDashboard();
+      } else {
+        renderEmployerDashboard();
+      }
+    }
+
+    function renderCandidateDashboard() {
+      const myApplications = applicationsData.filter(app => app.candidateId === currentUser.id);
+      const pending = myApplications.filter(a => a.status === 'pending').length;
+      const accepted = myApplications.filter(a => a.status === 'accepted').length;
+
+      document.getElementById('dashboardTitle').textContent = 'Candidate Dashboard';
+      document.getElementById('dashboardContent').innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">${myApplications.length}</div>
+            <div class="stat-label">Total Applications</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">${pending}</div>
+            <div class="stat-label">Pending</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">${accepted}</div>
+            <div class="stat-label">Accepted</div>
+          </div>
+        </div>
+
+        <div style="background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+          <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">My Applications</h3>
+          ${myApplications.length === 0 ? 
+            '<div class="empty-state"><p>You haven\'t applied to any jobs yet</p><button class="btn btn-primary" onclick="showJobs()">Browse Jobs</button></div>' :
+            myApplications.map(app => {
+              const job = jobsData.find(j => j.id === app.jobId);
+              return `
+                <div class="application-card">
+                  <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                    <div>
+                      <h4 style="font-size: 1.2rem; font-weight: bold; color: #2d3748;">${job.title}</h4>
+                      <p style="color: #718096;">${job.company}</p>
+                    </div>
+                    <span class="status-badge status-${app.status}">${app.status.charAt(0).toUpperCase() + app.status.slice(1)}</span>
+                  </div>
+                  <div style="font-size: 0.9rem; color: #718096;">
+                    📍 ${job.location} • 📅 Applied: ${app.appliedDate}
+                  </div>
+                </div>
+              `;
+            }).join('')
+          }
+        </div>
+      `;
+    }
+
+    function renderEmployerDashboard() {
+      const myJobs = jobsData.filter(job => job.company === currentUser.company);
+      const myApplications = applicationsData.filter(app => 
+        myJobs.some(job => job.id === app.jobId)
+      );
+      const pending = myApplications.filter(a => a.status === 'pending').length;
+
+      document.getElementById('dashboardTitle').textContent = 'Employer Dashboard';
+      document.getElementById('dashboardContent').innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">${myJobs.length}</div>
+            <div class="stat-label">Active Jobs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">${myApplications.length}</div>
+            <div class="stat-label">Total Applications</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">${pending}</div>
+            <div class="stat-label">Pending Review</div>
+          </div>
+        </div>
+
+        <div style="background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 5px 20px rgba(0,0,0,0.08); margin-bottom: 2rem;">
+          <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">My Posted Jobs</h3>
+          ${myJobs.length === 0 ? 
+            '<div class="empty-state"><p>You haven\'t posted any jobs yet</p></div>' :
+            myJobs.map(job => {
+              const jobApps = applicationsData.filter(app => app.jobId === job.id);
+              return `
+                <div class="application-card">
+                  <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div>
+                      <h4 style="font-size: 1.2rem; font-weight: bold; color: #2d3748;">${job.title}</h4>
+                      <p style="color: #718096;">${job.location} • ${job.type}</p>
+                      <p style="font-size: 0.9rem; color: #a0aec0; margin-top: 0.5rem;">Posted: ${job.postedDate}</p>
+                    </div>
+                    <div style="text-align: right;">
+                      <div style="font-size: 2rem; font-weight: bold; color: #667eea;">${jobApps.length}</div>
+                      <div style="font-size: 0.9rem; color: #718096;">Applications</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')
+          }
+        </div>
+
+        <div style="background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+          <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Recent Applications</h3>
+          ${myApplications.length === 0 ? 
+            '<div class="empty-state"><p>No applications received yet</p></div>' :
+            myApplications.slice(0, 5).map(app => {
+              const job = jobsData.find(j => j.id === app.jobId);
+              return `
+                <div class="application-card">
+                  <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <div>
+                      <h4 style="font-size: 1.1rem; font-weight: bold; color: #2d3748;">${app.candidateName}</h4>
+                      <p style="color: #718096; font-size: 0.9rem;">${app.candidateEmail}</p>
+                    </div>
+                    <span class="status-badge status-${app.status}">${app.status}</span>
+                  </div>
+                  <div style="margin-bottom: 0.5rem;">
+                    <strong style="font-size: 0.95rem;">Applied for:</strong> ${job.title}
+                  </div>
+                  <div style="font-size: 0.85rem; color: #a0aec0;">Applied: ${app.appliedDate}</div>
+                  ${app.coverLetter ? `
+                    <div style="background: #f7fafc; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                      <strong style="font-size: 0.9rem; color: #4a5568;">Cover Letter:</strong>
+                      <p style="margin-top: 0.5rem; color: #718096; font-size: 0.9rem;">${app.coverLetter}</p>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')
+          }
+        </div>
+      `;
+    }
+
+    // Initialize
+    showHome();
+    renderJobs(jobsData);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c04967ca60a179c',t:'MTc2ODgwNzQxOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
